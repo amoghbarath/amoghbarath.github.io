@@ -58,12 +58,8 @@
   .diagram { display: block; width: 100%; height: auto; }
   figure .paper { display: block; background: #fff; padding: 1.25rem; }
   figcaption { margin-top: .6rem; font-size: 1rem; line-height: 1.4; color: #4a5d53; }
-  .wide > div { display: contents; }
-  .wide .heading { grid-column: 1; }
-  .wide .body { grid-column: 2; margin-top: 0; }
-  .wide figure { grid-column: 1 / -1; }
-  .wide figcaption { max-width: 48rem; }
-  .wide sub { line-height: 0; }
+  figcaption sub { line-height: 0; }
+  figure .tight { padding: .5rem; }
   .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; border-top: 1px solid var(--rule); padding-top: 1.75rem; }
   .cols h3 { font-size: 1.3125rem; }
   .cols ul { list-style: none; margin: .7rem 0 0; padding: 0; }
@@ -80,7 +76,6 @@
     .hero .wrap { min-height: 0; }
     .intro { margin: 0; padding-block: 2.5rem 19rem; }
     .item, .cols { grid-template-columns: 1fr; }
-    .wide .body { grid-column: 1; }
     main section { padding-top: 3.25rem; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -130,10 +125,10 @@
       </figure>
     </article>
 
-    <article class="item wide">
+    <article class="item">
       <div>
-        <div class="heading"><h3>Finding periodic orbits in the three-body problem</h3>
-        <p class="where">Independent research. Accepted by the National High School Journal of Science.</p></div>
+        <h3>Finding periodic orbits in the three-body problem</h3>
+        <p class="where">Independent research. Accepted by the National High School Journal of Science.</p>
         <div class="body">
           <p>Spacecraft like the James Webb Space Telescope fly repeating orbits that have no exact formula, so they have to be found numerically from a rough guess.</p>
           <p>I built a solver that refines the guess into a true orbit, and compared it with six other methods on sixty orbits from JPL’s catalog, 58,800 corrections in all. From small errors it recovered the intended orbit 94% of the time; a classic method that relies on symmetry did better still. I also measured how often solvers quietly return the wrong orbit, and what decides how good the first guess has to be.</p>
@@ -143,7 +138,7 @@
         </div>
       </div>
       <figure>
-        <a class="paper" href="orbits.png"><img src="orbits.png" alt="Grid of sixty small orbit plots: five Lyapunov, five halo and five distant retrograde orbits for each of the Earth-Moon, Saturn-Titan, Sun-Earth and Mars-Phobos systems"></a>
+        <a class="paper tight" href="orbits.png"><img src="orbits.png" alt="Grid of sixty small orbit plots: five Lyapunov, five halo and five distant retrograde orbits for each of the Earth-Moon, Saturn-Titan, Sun-Earth and Mars-Phobos systems"></a>
         <figcaption>The sixty orbits I tested, from JPL’s catalog: five each of L<sub>1</sub> Lyapunov, L<sub>2</sub> halo and distant retrograde orbits (DRO) in four systems. A stability index of 1 is stable, and higher is less stable. Sizes are relative to the distance between the two bodies. Select the figure to enlarge it.</figcaption>
       </figure>
     </article>
