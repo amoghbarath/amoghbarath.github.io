@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amogh Barath</title>
+<meta name="description" content="Amogh Barath, student researcher in nanophotonics and orbital mechanics.">
+<meta property="og:title" content="Amogh Barath">
+<meta property="og:description" content="Student researcher in nanophotonics and orbital mechanics.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2317352b'/><g fill='none' stroke='%23bdd3aa' stroke-width='2'><ellipse cx='9.5' cy='16' rx='5.5' ry='9'/><ellipse cx='22.5' cy='16' rx='5.5' ry='9'/></g></svg>">
+<style>
+  /* Change the site's colors here */
+  :root {
+    --forest: #17352b;
+    --lichen: #bdd3aa;
+    --tan:    #cf9a68;
+    --mist:   #e8eee9;
+    --ink:    #1b2a24;
+    --bark:   #6d4326;
+    --rule:   #b9c7bd;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--mist); color: var(--ink);
+    font: 400 1.1875rem/1.55 "Times New Roman", Times, "Liberation Serif", serif;
+  }
+  a { color: var(--bark); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--tan); outline-offset: 3px; }
+  h1, h2, h3, p { margin: 0; }
+  .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+
+  /* Hero */
+  .hero { position: relative; background: var(--forest); color: #f1f6ee; overflow: hidden; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .wrap { position: relative; min-height: min(40rem, 88vh); display: flex; flex-direction: column; padding-block: 1.5rem 2rem; }
+  .hero a { color: inherit; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; }
+  nav a { text-decoration: none; padding-block: .4rem; }
+  nav a:hover { text-decoration: underline; }
+  .intro { max-width: 31rem; margin-block: auto; padding-block: 2.5rem; }
+  h1 { font-size: clamp(3.5rem, 9vw, 6.75rem); font-weight: 400; line-height: .92; letter-spacing: -.025em; }
+  .intro p { margin-top: 1.6rem; font-size: 1.4375rem; line-height: 1.42; max-width: 27rem; }
+  button { position: absolute; right: 0; bottom: 2rem; font: inherit; font-size: 1.0625rem; color: inherit; background: var(--forest); border: 1px solid currentColor; padding: .3rem 1rem; cursor: pointer; min-width: 5rem; }
+  button:hover { background: #f1f6ee; color: var(--forest); }
+
+  /* Sections */
+  main section { padding-block: 4.5rem 0; }
+  h2 { font-size: 2.5rem; font-weight: 400; letter-spacing: -.015em; line-height: 1.1; margin-bottom: 1.5rem; }
+  .item { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3.5rem; align-items: start; border-top: 1px solid var(--rule); padding-block: 2rem 3rem; }
+  .item h3 { font-size: 1.625rem; line-height: 1.2; font-weight: 700; }
+  .where { margin-top: .4rem; font-style: italic; color: #4a5d53; }
+  .item .body { margin-top: 1rem; }
+  .body p + p { margin-top: .8rem; }
+  figure { margin: 0; }
+  figure canvas { display: block; width: 100%; aspect-ratio: 4 / 3; background: var(--forest); }
+  #orbits { touch-action: pan-y; cursor: grab; }
+  #orbits:active { cursor: grabbing; }
+  figure img { display: block; width: 100%; height: auto; }
+  figure .paper { background: #fff; padding: 1.25rem; }
+  figcaption { margin-top: .6rem; font-size: 1rem; line-height: 1.4; color: #4a5d53; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; border-top: 1px solid var(--rule); padding-top: 1.75rem; }
+  .cols h3 { font-size: 1.3125rem; }
+  .cols ul { list-style: none; margin: .7rem 0 0; padding: 0; }
+  .cols li + li { margin-top: .4rem; }
+  .plain { max-width: 42rem; }
+  .plain p + p { margin-top: .8rem; }
+  footer { margin-top: 5rem; background: var(--bark); color: #fbf4ec; padding-block: 3rem; }
+  footer h2 { margin-bottom: .6rem; }
+  footer a { color: inherit; }
+  footer .links { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-top: 1.25rem; font-size: 1.25rem; }
+
+  @media (max-width: 760px) {
+    .hero canvas { top: auto; bottom: 0; height: 21rem; }
+    .hero .wrap { min-height: 0; }
+    .intro { margin: 0; padding-block: 2.5rem 19rem; }
+    .item, .cols { grid-template-columns: 1fr; }
+    main section { padding-top: 3.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#coursework">Coursework</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="intro">
+      <h1>Amogh Barath</h1>
+      <p>I simulate how very small structures give off heat as light. I’m a student at the Texas Academy of Mathematics and Science, headed toward electrical engineering or physics.</p>
+    </div>
+    <button id="toggle" type="button">Pause</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="research">
+    <h2>Research</h2>
+
+    <article class="item">
+      <div>
+        <h3>Thermal emission from metasurfaces</h3>
+        <p class="where">Xiao Research Group, University of North Texas. In progress. Accepted for presentation at the APS Global Physics Summit and the Texas Junior Science and Humanities Symposium.</p>
+        <div class="body">
+          <p>Every warm object glows in the infrared. Patterning a surface at the nanoscale can control that glow, which matters for passive cooling, infrared sensing and recovering waste heat.</p>
+          <p>I’m building a computational framework in COMSOL and MATLAB that predicts the thermal radiation of metal-insulator-metal metasurfaces, so a design can be tested before anyone fabricates it. I first validated the method on nanospheres, where Mie theory gives an exact answer to compare against.</p>
+        </div>
+      </div>
+      <figure>
+        <canvas id="meta" role="img" aria-label="Animated drawing of a metasurface: a grid of small metal squares on an insulating layer over a metal sheet, giving off infrared waves"></canvas>
+        <figcaption>Illustration of a metal-insulator-metal metasurface emitting infrared light. Not to scale.</figcaption>
+      </figure>
+    </article>
+
+    <article class="item">
+      <div>
+        <h3>Finding periodic orbits in the three-body problem</h3>
+        <p class="where">Independent research. Accepted by the National High School Journal of Science.</p>
+        <div class="body">
+          <p>Spacecraft like the James Webb Space Telescope fly repeating orbits that have no exact formula, so they have to be found numerically from a rough guess.</p>
+          <p>I built a solver that refines the guess into a true orbit, and compared it with six other methods on sixty orbits from JPL’s catalog, 58,800 corrections in all. From small errors it recovered the intended orbit 94% of the time; a classic method that relies on symmetry did better still. I also measured how often solvers quietly return the wrong orbit, and what decides how good the first guess has to be.</p>
+          <p><a href="orbit-paper.pdf">Read the manuscript (PDF)</a> or <a href="https://github.com/amoghbarath/CR3BP-Orbit-Corrector">see the code</a></p>
+          <!-- When it's published, link the journal page instead:
+          <p><a href="PAPER-URL">Read the paper</a></p> -->
+        </div>
+      </div>
+      <figure>
+        <canvas id="orbits" role="img" aria-label="Rotating three-dimensional plot of periodic orbits around the Moon and the L1 and L2 points"></canvas>
+        <figcaption>The three orbit families from the paper, computed for the Earth and Moon: Lyapunov orbits around L1, halo orbits around L2 and distant retrograde orbits around the Moon. Drag to turn.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section id="projects">
+    <h2>Current projects</h2>
+
+    <article class="item">
+      <div>
+        <h3>BloomSense</h3>
+        <p class="where">Low-cost detection of toxic algae blooms. Ongoing: simulation finished, hardware not yet built.</p>
+        <div class="body">
+          <p>Field sensors that tell toxic cyanobacteria from harmless algae cost about $4,000. I’m designing one for under $350, using a Raspberry Pi camera, LEDs and the colored gels used in theater lighting.</p>
+          <p>So far I’ve finished the simulation code, written in Python, and used it to compare designs. With perfect conditions, two LEDs and no filters win. Once I added realistic biological and hardware variation the ranking flipped: one LED with five gels picked by an optimizer had a simulated error of 6.5%, against 10.1%.</p>
+          <p>Next comes building the instrument and testing that prediction on algae cultures and North Texas lake water.</p>
+        </div>
+      </div>
+      <figure>
+        <div class="paper"><img src="bloomsense.png" alt="Diagram of the instrument: amber and blue LEDs light a water sample, and a Raspberry Pi camera views its red glow through a wheel of gel filters"></div>
+        <figcaption>The planned instrument, seen from above.</figcaption>
+      </figure>
+    </article>
+
+    <!-- Copy this block for each new project (your Meep + gdsfactory project could go here).
+    <article class="item">
+      <div>
+        <h3>Project name</h3>
+        <p class="where">One-line description</p>
+        <div class="body">
+          <p>What problem it solves, what you did, and how you know it works.</p>
+          <p><a href="REPO-URL">See the code</a></p>
+        </div>
+      </div>
+      <figure><img src="picture.png" alt="What the picture shows"></figure>
+    </article> -->
+  </section>
+
+  <section>
+    <h2>Past projects</h2>
+    <article class="item">
+      <div>
+        <h3>Dr. Bean</h3>
+        <p class="where">Team project, HackPrinceton Fall 2026</p>
+        <div class="body">
+          <p>A research assistant that checks whether your data really supports a claim, then compares which measurement to take next. I worked on product integration and release: connecting the backend, the launcher, automated checks and documentation.</p>
+          <p><a href="https://drbean.study">Try Dr. Bean</a> or <a href="https://github.com/Arnav-M10/DrBean-hp26">see the code</a></p>
+        </div>
+      </div>
+      <figure><img src="drbean.jpg" alt="Dr. Bean’s home page, showing two curves that both fit the same five readings"></figure>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="cols">
+      <div>
+        <h3>Programming</h3>
+        <ul>
+          <li>Python (NumPy, SciPy, Numba, Pandas)</li>
+          <li>MATLAB</li>
+          <li>LaTeX</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Simulation</h3>
+        <ul>
+          <li>COMSOL Multiphysics, scripted from MATLAB</li>
+          <li>Finite element modeling of light at the nanoscale</li>
+          <li>Running jobs on a remote Linux server</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Numerical methods</h3>
+        <ul>
+          <li>Newton solvers and differential equations</li>
+          <li>Monte Carlo simulation</li>
+          <li>Least squares and optimization</li>
+          <li>Checking results against exact solutions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="coursework">
+    <h2>Coursework and self-study</h2>
+    <div class="cols">
+      <div>
+        <h3>Completed</h3>
+        <ul>
+          <li>Multivariable Calculus</li>
+          <li>Computer Science I</li>
+          <li>Honors General Chemistry I, with lab</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Spring 2027</h3>
+        <ul>
+          <li>Linear Algebra and Vector Geometry</li>
+          <li>Differential Equations I</li>
+          <li>Discrete Mathematics</li>
+          <li>Computer Science II</li>
+          <li>Honors General Chemistry II, with lab</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reading on my own</h3>
+        <ul>
+          <li>Griffiths, <i>Introduction to Electrodynamics</i></li>
+          <li>Hecht, <i>Optics</i></li>
+          <li>Horowitz and Hill, <i>The Art of Electronics</i></li>
+          <li>Boas, <i>Mathematical Methods in the Physical Sciences</i></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="plain">
+      <p>I’m a semifinalist in the 2026 International Physics Competition. I also play cello, and helped redesign a math and science event for elementary schoolers so that kids build things and take them home.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I’m looking for internships in optics and photonics.</p>
+    <div class="links">
+      <a href="mailto:amogh.barath@gmail.com">amogh.barath@gmail.com</a>
+      <a href="https://www.linkedin.com/in/amogh-barath/">LinkedIn</a>
+      <a href="https://github.com/amoghbarath">GitHub</a>
+      <a href="resume.pdf">Resume (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// The Pause button in the header controls every animation on the page.
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () {
+  const button = document.getElementById('toggle');
+  const label = () => { button.textContent = playing ? 'Pause' : 'Play'; };
+  button.addEventListener('click', () => { playing = !playing; label(); });
+  label();
+})();
+
+// Runs draw(ctx, width, height, seconds) about 30 times a second while the canvas is on screen.
+function animate(canvas, draw) {
+  const ctx = canvas.getContext('2d');
+  let W, H, t = 3, last = 0, visible = false;
+  const paint = () => { ctx.clearRect(0, 0, W, H); draw(ctx, W, H, t); };
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); paint();
+  }
+  function frame(now) {
+    if (playing && visible) {
+      if (now - last > 32) { t += Math.min(now - last, 60) / 1000; last = now; paint(); }
+    } else last = now;
+    requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(canvas);
+  addEventListener('resize', size);
+  size(); requestAnimationFrame(frame);
+  return paint;
+}
+</script>
+
+<script>
+// Electric field lines of an oscillating point dipole.
+// The lines are contours of  psi = -sin^2(theta) * [ sin(p - t) + cos(p - t)/p ],
+// where p = k*r is distance from the dipole and t = omega * time.
+// Expanding in t gives psi = A*cos(t) + B*sin(t), so A and B are computed once.
+(function () {
+  const canvas = document.getElementById('field');
+  const ctx = canvas.getContext('2d');
+  const LEVELS = [0.12, 0.35, 0.6, 0.85], CELL = 6, WAVELENGTH = 190;
+  let nx, ny, A, B, psi, W, H, phase = 0.9, last = 0, visible = true;
+
+  function setup() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    nx = Math.ceil(W / CELL) + 1; ny = Math.ceil(H / CELL) + 1;
+    A = new Float32Array(nx * ny); B = new Float32Array(nx * ny); psi = new Float32Array(nx * ny);
+    const small = innerWidth <= 760, k = 2 * Math.PI / (small ? 130 : WAVELENGTH);
+    const cx = W * (small ? 0.5 : 0.73), cy = H * (small ? 0.34 : 0.46);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const x = i * CELL - cx, y = j * CELL - cy, r2 = x * x + y * y + 1e-6;
+      const p = Math.max(k * Math.sqrt(r2), 0.05), s2 = x * x / r2, n = j * nx + i;
+      A[n] = -s2 * (Math.sin(p) + Math.cos(p) / p);
+      B[n] = s2 * (Math.cos(p) - Math.sin(p) / p);
+    }
+    draw();
+  }
+
+  function contour(level) {           // marching squares
+    ctx.beginPath();
+    const pts = [];
+    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+      const n = j * nx + i;
+      const a = psi[n] - level, b = psi[n + 1] - level, c = psi[n + nx + 1] - level, d = psi[n + nx] - level;
+      if ((a > 0) === (b > 0) && (b > 0) === (c > 0) && (c > 0) === (d > 0)) continue;
+      const x = i * CELL, y = j * CELL;
+      pts.length = 0;
+      if ((a > 0) !== (b > 0)) pts.push(x + CELL * a / (a - b), y);
+      if ((b > 0) !== (c > 0)) pts.push(x + CELL, y + CELL * b / (b - c));
+      if ((c > 0) !== (d > 0)) pts.push(x + CELL * d / (d - c), y + CELL);
+      if ((d > 0) !== (a > 0)) pts.push(x, y + CELL * a / (a - d));
+      for (let m = 0; m + 3 < pts.length; m += 4) { ctx.moveTo(pts[m], pts[m + 1]); ctx.lineTo(pts[m + 2], pts[m + 3]); }
+    }
+    ctx.stroke();
+  }
+
+  function draw() {
+    const c = Math.cos(phase), s = Math.sin(phase);
+    for (let n = 0; n < psi.length; n++) psi[n] = A[n] * c + B[n] * s;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+    ctx.strokeStyle = '#bdd3aa'; LEVELS.forEach(l => contour(l));
+    ctx.strokeStyle = '#cf9a68'; LEVELS.forEach(l => contour(-l));
+    // Fade the lines out where the text sits
+    const small = innerWidth <= 760;
+    const g = small ? ctx.createLinearGradient(0, 0, 0, H) : ctx.createLinearGradient(0, 0, W, 0);
+    if (small) { g.addColorStop(0, 'transparent'); g.addColorStop(.15, '#000'); g.addColorStop(.52, '#000'); g.addColorStop(.68, 'transparent'); }
+    else { g.addColorStop(.44, 'transparent'); g.addColorStop(.68, '#000'); }
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+
+  function frame(now) {
+    if (playing && visible) {
+      if (now - last > 32) { phase += Math.min(now - last, 60) * 0.0011; last = now; draw(); }
+    } else last = now;
+    requestAnimationFrame(frame);
+  }
+
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(canvas);
+  addEventListener('resize', setup);
+  setup(); requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+// Illustration of a metal-insulator-metal metasurface. Drawing only, not simulation output.
+animate(document.getElementById('meta'), (function () {
+  const N = 5, noise = [];
+  for (let i = 0; i < N * N; i++) noise.push([i * 2.4 % 6.28, i * 4.1 % 6.28, 0.7 + i * 0.37 % 0.8]);
+  const emitters = [[4, 0], [0, 3], [2, 2], [1, 0], [3, 3], [0, 1], [2, 4], [4, 2]];
+  return function (ctx, W, H, t) {
+    const u = Math.min(W / 11.8, H / 9), ox = W * 0.41, oy = H * 0.56;
+    const P = (x, y, z) => [ox + (x - y) * 0.866 * u, oy + (x + y - N) * 0.5 * u - z * u];
+    const face = (pts, fill) => {
+      ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p));
+      ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+    };
+    const box = (x0, y0, x1, y1, z0, z1, top, left, right) => {
+      face([P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)], left);
+      face([P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], right);
+      face([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], top);
+    };
+    box(0, 0, N, N, -1.0, -0.45, '#cf9a68', '#a87243', '#8a5a32');
+    box(0, 0, N, N, -0.45, 0, '#bdd3aa', '#94ad82', '#7b946b');
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const [a, b, f] = noise[i * N + j];                    // each square flickers on its own
+      const g = 0.5 + 0.25 * Math.sin(f * 2.3 * t + a) + 0.25 * Math.sin(f * 3.7 * t + b);
+      const top = `rgb(${200 + 52 * g}, ${140 + 72 * g}, ${88 + 62 * g})`;
+      box(i + 0.2, j + 0.2, i + 0.8, j + 0.8, 0, 0.22, top, '#a87243', '#8a5a32');
+    }
+    ctx.lineWidth = 2; ctx.lineCap = 'round';
+    emitters.forEach(([i, j], n) => {                        // wave packets leaving the surface
+      const life = (t * 0.28 + n * 0.381) % 1, [x, y] = P(i + 0.5, j + 0.5, 0.22);
+      const mid = life * 4.6, fade = Math.sin(Math.PI * life);
+      ctx.strokeStyle = `rgba(255, 205, 155, ${Math.min(1, 1.6 * fade)})`;
+      ctx.beginPath();
+      for (let s = -0.95; s <= 0.951; s += 0.05) {
+        const z = mid + s; if (z < 0) continue;
+        const px = x + 0.17 * u * Math.exp(-4 * s * s) * Math.sin(12 * s), py = y - z * u;
+        s === -0.95 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    });
+    ctx.fillStyle = '#f1f6ee'; ctx.strokeStyle = 'rgba(241,246,238,.6)'; ctx.lineWidth = 1;
+    ctx.font = `${Math.max(14, Math.min(17, W / 30))}px "Times New Roman", Times, serif`; ctx.textBaseline = 'middle';
+    [['Metal', P(N - 0.2, 0.5, 0.12), -0.75], ['Insulator', P(N, 0.25, -0.22), 0], ['Metal', P(N, 0.25, -0.72), 0.75]].forEach(([s, p, d]) => {
+      const lx = P(N, 0, 0)[0] + 0.55 * u, ly = P(N, 0.25, -0.22)[1] + d * u * 0.8;
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(lx, ly); ctx.stroke();
+      ctx.fillText(s, lx + 6, ly);
+    });
+  };
+})());
+</script>
+
+<script>
+// Periodic orbits of the Earth-Moon circular restricted three-body problem (mass ratio 0.01215),
+// in the rotating frame. Each orbit is a list of [x, y, z] at equal time steps, found by
+// symmetric half-period differential correction. Distances are in Earth-Moon lengths.
+(function () {
+  const ORBITS = {"lyap":[[[0.821,0.0,0.0],[0.821,0.006,0.0],[0.821,0.012,0.0],[0.822,0.018,0.0],[0.823,0.024,0.0],[0.824,0.029,0.0],[0.825,0.035,0.0],[0.826,0.04,0.0],[0.827,0.044,0.0],[0.829,0.049,0.0],[0.831,0.053,0.0],[0.832,0.056,0.0],[0.834,0.059,0.0],[0.836,0.062,0.0],[0.838,0.064,0.0],[0.84,0.066,0.0],[0.842,0.067,0.0],[0.844,0.068,0.0],[0.846,0.068,0.0],[0.847,0.068,0.0],[0.849,0.067,0.0],[0.851,0.066,0.0],[0.852,0.064,0.0],[0.853,0.061,0.0],[0.854,0.058,0.0],[0.855,0.055,0.0],[0.856,0.051,0.0],[0.857,0.046,0.0],[0.858,0.042,0.0],[0.858,0.036,0.0],[0.859,0.031,0.0],[0.859,0.025,0.0],[0.859,0.019,0.0],[0.859,0.013,0.0],[0.859,0.006,0.0],[0.859,0.0,0.0],[0.859,-0.006,0.0],[0.859,-0.013,0.0],[0.859,-0.019,0.0],[0.859,-0.025,0.0],[0.859,-0.031,0.0],[0.858,-0.036,0.0],[0.858,-0.042,0.0],[0.857,-0.046,0.0],[0.856,-0.051,0.0],[0.855,-0.055,0.0],[0.854,-0.058,0.0],[0.853,-0.061,0.0],[0.852,-0.064,0.0],[0.851,-0.066,0.0],[0.849,-0.067,0.0],[0.847,-0.068,0.0],[0.846,-0.068,0.0],[0.844,-0.068,0.0],[0.842,-0.067,0.0],[0.84,-0.066,0.0],[0.838,-0.064,0.0],[0.836,-0.062,0.0],[0.834,-0.059,0.0],[0.832,-0.056,0.0],[0.831,-0.053,0.0],[0.829,-0.049,0.0],[0.827,-0.044,0.0],[0.826,-0.04,0.0],[0.825,-0.035,0.0],[0.824,-0.029,0.0],[0.823,-0.024,0.0],[0.822,-0.018,0.0],[0.821,-0.012,0.0],[0.821,-0.006,0.0]],[[0.803,0.0,0.0],[0.803,0.015,0.0],[0.804,0.031,0.0],[0.806,0.046,0.0],[0.809,0.06,0.0],[0.812,0.074,0.0],[0.815,0.087,0.0],[0.82,0.1,0.0],[0.824,0.112,0.0],[0.829,0.122,0.0],[0.835,0.132,0.0],[0.84,0.14,0.0],[0.846,0.148,0.0],[0.852,0.154,0.0],[0.858,0.159,0.0],[0.864,0.163,0.0],[0.87,0.166,0.0],[0.876,0.167,0.0],[0.881,0.168,0.0],[0.886,0.167,0.0],[0.891,0.165,0.0],[0.896,0.162,0.0],[0.9,0.158,0.0],[0.903,0.152,0.0],[0.906,0.146,0.0],[0.908,0.139,0.0],[0.91,0.13,0.0],[0.91,0.12,0.0],[0.91,0.11,0.0],[0.91,0.098,0.0],[0.908,0.084,0.0],[0.906,0.07,0.0],[0.904,0.054,0.0],[0.902,0.037,0.0],[0.901,0.019,0.0],[0.901,0.0,0.0],[0.901,-0.019,0.0],[0.902,-0.037,0.0],[0.904,-0.054,0.0],[0.906,-0.07,0.0],[0.908,-0.084,0.0],[0.91,-0.098,0.0],[0.91,-0.11,0.0],[0.91,-0.12,0.0],[0.91,-0.13,0.0],[0.908,-0.139,0.0],[0.906,-0.146,0.0],[0.903,-0.152,0.0],[0.9,-0.158,0.0],[0.896,-0.162,0.0],[0.891,-0.165,0.0],[0.886,-0.167,0.0],[0.881,-0.168,0.0],[0.876,-0.167,0.0],[0.87,-0.166,0.0],[0.864,-0.163,0.0],[0.858,-0.159,0.0],[0.852,-0.154,0.0],[0.846,-0.148,0.0],[0.84,-0.14,0.0],[0.835,-0.132,0.0],[0.829,-0.122,0.0],[0.824,-0.112,0.0],[0.82,-0.1,0.0],[0.815,-0.087,0.0],[0.812,-0.074,0.0],[0.809,-0.06,0.0],[0.806,-0.046,0.0],[0.804,-0.031,0.0],[0.803,-0.015,0.0]],[[0.783,0.0,0.0],[0.783,0.024,0.0],[0.785,0.049,0.0],[0.788,0.072,0.0],[0.792,0.095,0.0],[0.797,0.116,0.0],[0.803,0.137,0.0],[0.81,0.155,0.0],[0.817,0.172,0.0],[0.826,0.188,0.0],[0.834,0.202,0.0],[0.843,0.214,0.0],[0.853,0.224,0.0],[0.862,0.233,0.0],[0.872,0.239,0.0],[0.882,0.244,0.0],[0.892,0.247,0.0],[0.901,0.248,0.0],[0.911,0.248,0.0],[0.92,0.246,0.0],[0.928,0.242,0.0],[0.936,0.237,0.0],[0.944,0.23,0.0],[0.95,0.222,0.0],[0.955,0.212,0.0],[0.959,0.202,0.0],[0.962,0.189,0.0],[0.964,0.176,0.0],[0.964,0.161,0.0],[0.962,0.145,0.0],[0.959,0.127,0.0],[0.954,0.107,0.0],[0.947,0.086,0.0],[0.94,0.061,0.0],[0.932,0.032,0.0],[0.929,0.0,0.0],[0.932,-0.032,0.0],[0.94,-0.061,0.0],[0.947,-0.086,0.0],[0.954,-0.107,0.0],[0.959,-0.127,0.0],[0.962,-0.145,0.0],[0.964,-0.161,0.0],[0.964,-0.176,0.0],[0.962,-0.189,0.0],[0.959,-0.202,0.0],[0.955,-0.212,0.0],[0.95,-0.222,0.0],[0.944,-0.23,0.0],[0.936,-0.237,0.0],[0.928,-0.242,0.0],[0.92,-0.246,0.0],[0.911,-0.248,0.0],[0.901,-0.248,0.0],[0.892,-0.247,0.0],[0.882,-0.244,0.0],[0.872,-0.239,0.0],[0.862,-0.233,0.0],[0.853,-0.224,0.0],[0.843,-0.214,0.0],[0.834,-0.202,0.0],[0.826,-0.188,0.0],[0.817,-0.172,0.0],[0.81,-0.155,0.0],[0.803,-0.137,0.0],[0.797,-0.116,0.0],[0.792,-0.095,0.0],[0.788,-0.072,0.0],[0.785,-0.049,0.0],[0.783,-0.024,0.0]],[[0.765,0.0,0.0],[0.766,0.031,0.0],[0.768,0.062,0.0],[0.771,0.092,0.0],[0.776,0.12,0.0],[0.782,0.147,0.0],[0.789,0.172,0.0],[0.797,0.196,0.0],[0.806,0.217,0.0],[0.816,0.236,0.0],[0.826,0.253,0.0],[0.838,0.267,0.0],[0.849,0.279,0.0],[0.861,0.289,0.0],[0.874,0.296,0.0],[0.886,0.301,0.0],[0.898,0.304,0.0],[0.911,0.305,0.0],[0.923,0.303,0.0],[0.935,0.3,0.0],[0.946,0.294,0.0],[0.956,0.287,0.0],[0.966,0.278,0.0],[0.975,0.267,0.0],[0.982,0.254,0.0],[0.988,0.24,0.0],[0.992,0.224,0.0],[0.995,0.208,0.0],[0.995,0.19,0.0],[0.994,0.17,0.0],[0.99,0.149,0.0],[0.984,0.127,0.0],[0.975,0.103,0.0],[0.963,0.075,0.0],[0.95,0.042,0.0],[0.942,0.0,0.0],[0.95,-0.042,0.0],[0.963,-0.075,0.0],[0.975,-0.103,0.0],[0.984,-0.127,0.0],[0.99,-0.149,0.0],[0.994,-0.17,0.0],[0.995,-0.19,0.0],[0.995,-0.208,0.0],[0.992,-0.224,0.0],[0.988,-0.24,0.0],[0.982,-0.254,0.0],[0.975,-0.267,0.0],[0.966,-0.278,0.0],[0.956,-0.287,0.0],[0.946,-0.294,0.0],[0.935,-0.3,0.0],[0.923,-0.303,0.0],[0.911,-0.305,0.0],[0.898,-0.304,0.0],[0.886,-0.301,0.0],[0.874,-0.296,0.0],[0.861,-0.289,0.0],[0.849,-0.279,0.0],[0.838,-0.267,0.0],[0.826,-0.253,0.0],[0.816,-0.236,0.0],[0.806,-0.217,0.0],[0.797,-0.196,0.0],[0.789,-0.172,0.0],[0.782,-0.147,0.0],[0.776,-0.12,0.0],[0.771,-0.092,0.0],[0.768,-0.062,0.0],[0.766,-0.031,0.0]]],"halo":[[[1.179,0.0,0.04],[1.179,-0.008,0.04],[1.179,-0.016,0.04],[1.178,-0.024,0.039],[1.176,-0.031,0.038],[1.175,-0.039,0.037],[1.173,-0.046,0.036],[1.171,-0.053,0.035],[1.168,-0.059,0.034],[1.166,-0.065,0.032],[1.163,-0.071,0.03],[1.16,-0.076,0.028],[1.157,-0.08,0.026],[1.153,-0.084,0.023],[1.15,-0.087,0.021],[1.147,-0.09,0.018],[1.143,-0.092,0.016],[1.14,-0.093,0.013],[1.137,-0.093,0.01],[1.134,-0.093,0.007],[1.131,-0.092,0.004],[1.128,-0.091,0.001],[1.126,-0.088,-0.002],[1.124,-0.085,-0.005],[1.122,-0.082,-0.008],[1.12,-0.077,-0.011],[1.119,-0.072,-0.014],[1.117,-0.066,-0.017],[1.117,-0.059,-0.019],[1.116,-0.052,-0.021],[1.115,-0.044,-0.023],[1.115,-0.036,-0.025],[1.115,-0.028,-0.026],[1.115,-0.019,-0.027],[1.115,-0.009,-0.028],[1.115,-0.0,-0.028],[1.115,0.009,-0.028],[1.115,0.019,-0.027],[1.115,0.028,-0.026],[1.115,0.036,-0.025],[1.115,0.044,-0.023],[1.116,0.052,-0.021],[1.117,0.059,-0.019],[1.117,0.066,-0.017],[1.119,0.072,-0.014],[1.12,0.077,-0.011],[1.122,0.082,-0.008],[1.124,0.085,-0.005],[1.126,0.088,-0.002],[1.128,0.091,0.001],[1.131,0.092,0.004],[1.134,0.093,0.007],[1.137,0.093,0.01],[1.14,0.093,0.013],[1.143,0.092,0.016],[1.147,0.09,0.018],[1.15,0.087,0.021],[1.153,0.084,0.023],[1.157,0.08,0.026],[1.16,0.076,0.028],[1.163,0.071,0.03],[1.166,0.065,0.032],[1.168,0.059,0.034],[1.171,0.053,0.035],[1.173,0.046,0.036],[1.175,0.039,0.037],[1.176,0.031,0.038],[1.178,0.024,0.039],[1.179,0.016,0.04],[1.179,0.008,0.04]],[[1.169,0.0,0.1],[1.168,-0.009,0.1],[1.168,-0.018,0.099],[1.167,-0.028,0.098],[1.165,-0.037,0.096],[1.164,-0.045,0.095],[1.162,-0.054,0.092],[1.159,-0.062,0.089],[1.157,-0.07,0.086],[1.154,-0.077,0.082],[1.15,-0.084,0.078],[1.147,-0.09,0.074],[1.143,-0.096,0.069],[1.14,-0.101,0.064],[1.136,-0.105,0.058],[1.132,-0.109,0.052],[1.128,-0.112,0.046],[1.124,-0.114,0.04],[1.12,-0.115,0.033],[1.116,-0.116,0.026],[1.113,-0.115,0.019],[1.109,-0.114,0.012],[1.106,-0.112,0.005],[1.103,-0.109,-0.002],[1.1,-0.105,-0.009],[1.097,-0.1,-0.017],[1.095,-0.093,-0.024],[1.093,-0.086,-0.03],[1.091,-0.079,-0.037],[1.09,-0.07,-0.043],[1.089,-0.06,-0.048],[1.088,-0.049,-0.053],[1.088,-0.037,-0.056],[1.087,-0.025,-0.059],[1.087,-0.013,-0.061],[1.087,-0.0,-0.061],[1.087,0.013,-0.061],[1.087,0.025,-0.059],[1.088,0.037,-0.056],[1.088,0.049,-0.053],[1.089,0.06,-0.048],[1.09,0.07,-0.043],[1.091,0.079,-0.037],[1.093,0.086,-0.03],[1.095,0.093,-0.024],[1.097,0.1,-0.017],[1.1,0.105,-0.009],[1.103,0.109,-0.002],[1.106,0.112,0.005],[1.109,0.114,0.012],[1.113,0.115,0.019],[1.116,0.116,0.026],[1.12,0.115,0.033],[1.124,0.114,0.04],[1.128,0.112,0.046],[1.132,0.109,0.052],[1.136,0.105,0.058],[1.14,0.101,0.064],[1.143,0.096,0.069],[1.147,0.09,0.074],[1.15,0.084,0.078],[1.154,0.077,0.082],[1.157,0.07,0.086],[1.159,0.062,0.089],[1.162,0.054,0.092],[1.164,0.045,0.095],[1.165,0.037,0.096],[1.167,0.028,0.098],[1.168,0.018,0.099],[1.168,0.009,0.1]],[[1.148,0.0,0.15],[1.148,-0.01,0.15],[1.147,-0.02,0.149],[1.146,-0.03,0.147],[1.145,-0.039,0.146],[1.143,-0.049,0.143],[1.141,-0.058,0.14],[1.139,-0.067,0.137],[1.136,-0.075,0.133],[1.133,-0.084,0.128],[1.13,-0.091,0.123],[1.126,-0.098,0.117],[1.122,-0.105,0.111],[1.118,-0.111,0.105],[1.114,-0.116,0.098],[1.11,-0.121,0.09],[1.105,-0.125,0.083],[1.101,-0.128,0.074],[1.096,-0.131,0.065],[1.092,-0.132,0.056],[1.087,-0.133,0.047],[1.083,-0.132,0.037],[1.079,-0.131,0.027],[1.075,-0.128,0.017],[1.071,-0.124,0.007],[1.067,-0.12,-0.004],[1.064,-0.114,-0.014],[1.061,-0.106,-0.024],[1.059,-0.097,-0.034],[1.057,-0.087,-0.043],[1.055,-0.075,-0.052],[1.054,-0.062,-0.06],[1.053,-0.048,-0.066],[1.052,-0.033,-0.071],[1.052,-0.017,-0.074],[1.052,0.0,-0.075],[1.052,0.017,-0.074],[1.052,0.033,-0.071],[1.053,0.048,-0.066],[1.054,0.062,-0.06],[1.055,0.075,-0.052],[1.057,0.087,-0.043],[1.059,0.097,-0.034],[1.061,0.106,-0.024],[1.064,0.114,-0.014],[1.067,0.12,-0.004],[1.071,0.124,0.007],[1.075,0.128,0.017],[1.079,0.131,0.027],[1.083,0.132,0.037],[1.087,0.133,0.047],[1.092,0.132,0.056],[1.096,0.131,0.065],[1.101,0.128,0.074],[1.105,0.125,0.083],[1.11,0.121,0.09],[1.114,0.116,0.098],[1.118,0.111,0.105],[1.122,0.105,0.111],[1.126,0.098,0.117],[1.13,0.091,0.123],[1.133,0.084,0.128],[1.136,0.075,0.133],[1.139,0.067,0.137],[1.141,0.058,0.14],[1.143,0.049,0.143],[1.145,0.039,0.146],[1.146,0.03,0.147],[1.147,0.02,0.149],[1.148,0.01,0.15]],[[1.097,0.0,0.2],[1.097,-0.008,0.2],[1.097,-0.016,0.199],[1.096,-0.024,0.198],[1.095,-0.031,0.196],[1.094,-0.039,0.194],[1.092,-0.046,0.192],[1.09,-0.054,0.188],[1.088,-0.061,0.185],[1.086,-0.068,0.181],[1.083,-0.074,0.176],[1.081,-0.081,0.172],[1.077,-0.087,0.166],[1.074,-0.092,0.16],[1.071,-0.097,0.154],[1.067,-0.102,0.147],[1.063,-0.106,0.14],[1.06,-0.11,0.132],[1.055,-0.114,0.123],[1.051,-0.116,0.115],[1.047,-0.118,0.105],[1.043,-0.12,0.096],[1.038,-0.12,0.085],[1.034,-0.12,0.075],[1.03,-0.119,0.064],[1.025,-0.117,0.052],[1.021,-0.113,0.04],[1.017,-0.109,0.027],[1.014,-0.103,0.015],[1.01,-0.095,0.002],[1.007,-0.086,-0.011],[1.004,-0.074,-0.024],[1.002,-0.059,-0.036],[1.0,-0.042,-0.046],[0.999,-0.022,-0.053],[0.999,0.0,-0.055],[0.999,0.022,-0.053],[1.0,0.042,-0.046],[1.002,0.059,-0.036],[1.004,0.074,-0.024],[1.007,0.086,-0.011],[1.01,0.095,0.002],[1.014,0.103,0.015],[1.017,0.109,0.027],[1.021,0.113,0.04],[1.025,0.117,0.052],[1.03,0.119,0.064],[1.034,0.12,0.075],[1.038,0.12,0.085],[1.043,0.12,0.096],[1.047,0.118,0.105],[1.051,0.116,0.115],[1.055,0.114,0.123],[1.06,0.11,0.132],[1.063,0.106,0.14],[1.067,0.102,0.147],[1.071,0.097,0.154],[1.074,0.092,0.16],[1.077,0.087,0.166],[1.081,0.081,0.172],[1.083,0.074,0.176],[1.086,0.068,0.181],[1.088,0.061,0.185],[1.09,0.054,0.188],[1.092,0.046,0.192],[1.094,0.039,0.194],[1.095,0.031,0.196],[1.096,0.024,0.198],[1.097,0.016,0.199],[1.097,0.008,0.2]]],"dro":[[[0.898,0.0,0.0],[0.898,0.009,0.0],[0.899,0.018,0.0],[0.901,0.026,0.0],[0.904,0.035,0.0],[0.907,0.043,0.0],[0.911,0.051,0.0],[0.916,0.058,0.0],[0.921,0.065,0.0],[0.927,0.071,0.0],[0.933,0.077,0.0],[0.939,0.082,0.0],[0.946,0.086,0.0],[0.954,0.09,0.0],[0.961,0.093,0.0],[0.969,0.095,0.0],[0.977,0.097,0.0],[0.985,0.097,0.0],[0.993,0.097,0.0],[1.001,0.096,0.0],[1.009,0.095,0.0],[1.016,0.092,0.0],[1.024,0.089,0.0],[1.031,0.086,0.0],[1.038,0.081,0.0],[1.045,0.076,0.0],[1.051,0.07,0.0],[1.057,0.064,0.0],[1.062,0.058,0.0],[1.066,0.05,0.0],[1.07,0.043,0.0],[1.074,0.035,0.0],[1.076,0.026,0.0],[1.078,0.018,0.0],[1.079,0.009,0.0],[1.08,-0.0,0.0],[1.079,-0.009,0.0],[1.078,-0.018,0.0],[1.076,-0.026,0.0],[1.074,-0.035,0.0],[1.07,-0.043,0.0],[1.066,-0.05,0.0],[1.062,-0.058,0.0],[1.057,-0.064,0.0],[1.051,-0.07,0.0],[1.045,-0.076,0.0],[1.038,-0.081,0.0],[1.031,-0.086,0.0],[1.024,-0.089,0.0],[1.016,-0.092,0.0],[1.009,-0.095,0.0],[1.001,-0.096,0.0],[0.993,-0.097,0.0],[0.985,-0.097,0.0],[0.977,-0.097,0.0],[0.969,-0.095,0.0],[0.961,-0.093,0.0],[0.954,-0.09,0.0],[0.946,-0.086,0.0],[0.939,-0.082,0.0],[0.933,-0.077,0.0],[0.927,-0.071,0.0],[0.921,-0.065,0.0],[0.916,-0.058,0.0],[0.911,-0.051,0.0],[0.907,-0.043,0.0],[0.904,-0.035,0.0],[0.901,-0.026,0.0],[0.899,-0.018,0.0],[0.898,-0.009,0.0]],[[0.818,0.0,0.0],[0.819,0.021,0.0],[0.821,0.043,0.0],[0.824,0.063,0.0],[0.829,0.083,0.0],[0.836,0.102,0.0],[0.843,0.12,0.0],[0.851,0.137,0.0],[0.861,0.153,0.0],[0.871,0.167,0.0],[0.883,0.179,0.0],[0.895,0.191,0.0],[0.908,0.2,0.0],[0.921,0.208,0.0],[0.935,0.215,0.0],[0.949,0.219,0.0],[0.964,0.223,0.0],[0.979,0.224,0.0],[0.994,0.224,0.0],[1.009,0.222,0.0],[1.024,0.218,0.0],[1.039,0.213,0.0],[1.053,0.206,0.0],[1.067,0.197,0.0],[1.081,0.187,0.0],[1.094,0.176,0.0],[1.107,0.163,0.0],[1.118,0.149,0.0],[1.129,0.133,0.0],[1.138,0.117,0.0],[1.146,0.099,0.0],[1.153,0.08,0.0],[1.159,0.061,0.0],[1.163,0.041,0.0],[1.165,0.021,0.0],[1.166,0.0,0.0],[1.165,-0.021,0.0],[1.163,-0.041,0.0],[1.159,-0.061,0.0],[1.153,-0.08,0.0],[1.146,-0.099,0.0],[1.138,-0.117,0.0],[1.129,-0.133,0.0],[1.118,-0.149,0.0],[1.107,-0.163,0.0],[1.094,-0.176,0.0],[1.081,-0.187,0.0],[1.067,-0.197,0.0],[1.053,-0.206,0.0],[1.039,-0.213,0.0],[1.024,-0.218,0.0],[1.009,-0.222,0.0],[0.994,-0.224,0.0],[0.979,-0.224,0.0],[0.964,-0.223,0.0],[0.949,-0.219,0.0],[0.935,-0.215,0.0],[0.921,-0.208,0.0],[0.908,-0.2,0.0],[0.895,-0.191,0.0],[0.883,-0.179,0.0],[0.871,-0.167,0.0],[0.861,-0.153,0.0],[0.851,-0.137,0.0],[0.843,-0.12,0.0],[0.836,-0.102,0.0],[0.829,-0.083,0.0],[0.824,-0.063,0.0],[0.821,-0.043,0.0],[0.819,-0.021,0.0]],[[0.738,0.0,0.0],[0.739,0.039,0.0],[0.741,0.077,0.0],[0.745,0.114,0.0],[0.751,0.15,0.0],[0.758,0.184,0.0],[0.767,0.216,0.0],[0.777,0.246,0.0],[0.789,0.273,0.0],[0.802,0.298,0.0],[0.817,0.32,0.0],[0.833,0.34,0.0],[0.85,0.356,0.0],[0.869,0.37,0.0],[0.888,0.381,0.0],[0.909,0.388,0.0],[0.931,0.393,0.0],[0.953,0.395,0.0],[0.976,0.394,0.0],[0.999,0.39,0.0],[1.022,0.384,0.0],[1.046,0.374,0.0],[1.069,0.362,0.0],[1.091,0.347,0.0],[1.113,0.329,0.0],[1.135,0.309,0.0],[1.155,0.286,0.0],[1.173,0.261,0.0],[1.191,0.234,0.0],[1.206,0.204,0.0],[1.22,0.173,0.0],[1.231,0.141,0.0],[1.24,0.107,0.0],[1.247,0.072,0.0],[1.251,0.036,0.0],[1.252,0.0,0.0],[1.251,-0.036,0.0],[1.247,-0.072,0.0],[1.24,-0.107,0.0],[1.231,-0.141,0.0],[1.22,-0.173,0.0],[1.206,-0.204,0.0],[1.191,-0.234,0.0],[1.173,-0.261,0.0],[1.155,-0.286,0.0],[1.135,-0.309,0.0],[1.113,-0.329,0.0],[1.091,-0.347,0.0],[1.069,-0.362,0.0],[1.046,-0.374,0.0],[1.022,-0.384,0.0],[0.999,-0.39,0.0],[0.976,-0.394,0.0],[0.953,-0.395,0.0],[0.931,-0.393,0.0],[0.909,-0.388,0.0],[0.888,-0.381,0.0],[0.869,-0.37,0.0],[0.85,-0.356,0.0],[0.833,-0.34,0.0],[0.817,-0.32,0.0],[0.802,-0.298,0.0],[0.789,-0.273,0.0],[0.777,-0.246,0.0],[0.767,-0.216,0.0],[0.758,-0.184,0.0],[0.751,-0.15,0.0],[0.745,-0.114,0.0],[0.741,-0.077,0.0],[0.739,-0.039,0.0]]]};
+  const MOON = [0.98785, 0, 0], L1 = [0.83692, 0, 0], L2 = [1.15568, 0, 0];
+  const FAMILIES = [['dro', '#bdd3aa', 0.030], ['lyap', '#cf9a68', 0.034], ['halo', '#f1f6ee', 0.040]];
+  const canvas = document.getElementById('orbits');
+  let turn = 0, tilt = 0.5, drag = null;
+  const paint = animate(canvas, function (ctx, W, H, t) {
+    const a = -0.6 + turn + t * 0.09, ca = Math.cos(a), sa = Math.sin(a), cb = Math.sin(tilt), sb = Math.cos(tilt);
+    const k = Math.min(W / 0.66, H / 0.5);
+    const P = ([x, y, z]) => {
+      x -= 0.98; const X = x * ca - y * sa, Y = x * sa + y * ca;
+      return [W / 2 + X * k, H / 2 - (Y * cb + z * sb) * k];
+    };
+    ctx.lineJoin = 'round';
+    for (const [name, color, speed] of FAMILIES) ORBITS[name].forEach((orbit, n) => {
+      const pts = orbit.map(P);
+      ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath();
+      ctx.strokeStyle = color; ctx.globalAlpha = 0.75; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1;
+      const s = (t * speed * 3 + n * 0.29) % 1 * pts.length, i = Math.floor(s), f = s - i;
+      const p = pts[i], q = pts[(i + 1) % pts.length];
+      ctx.beginPath(); ctx.arc(p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, 3.5, 0, 7);
+      ctx.fillStyle = color; ctx.fill();
+    });
+    ctx.font = `${Math.max(14, Math.min(17, W / 30))}px "Times New Roman", Times, serif`; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#f1f6ee';
+    for (const [s, at, r] of [['Moon', MOON, 6], ['L1', L1, 2.5], ['L2', L2, 2.5]]) {
+      const [x, y] = P(at);
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      ctx.lineWidth = 4; ctx.strokeStyle = '#17352b'; ctx.strokeText(s, x + r + 5, y + 11); ctx.fillText(s, x + r + 5, y + 11);
+    }
+  });
+  canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag) return;
+    turn += (e.clientX - drag[0]) * 0.008;
+    tilt = Math.max(0.05, Math.min(1.5, tilt + (e.clientY - drag[1]) * 0.008));
+    drag = [e.clientX, e.clientY]; paint();
+  });
+  for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, () => { drag = null; });
+})();
+</script>
+</body>
+</html>
